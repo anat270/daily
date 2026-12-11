@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1677e8">
+<title>DAILY — Les défis du jour</title>
+<style>
+:root{--blue:#1677e8;--blue2:#e8f3ff;--sky:#65c7f5;--ink:#172b45;--muted:#718198;--bg:#f4f9ff;--line:#e2edf8;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#ffffffed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.nav{max-width:1100px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:27px;font-weight:950;letter-spacing:-1.6px;color:var(--blue)}.brand span{color:var(--sky)}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav button{background:transparent;color:var(--muted);padding:9px 12px}nav button.active{background:var(--blue2);color:var(--blue)}
+.userchip,.chip{background:var(--blue2);color:var(--blue);border-radius:30px;padding:7px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+main{max-width:1100px;margin:26px auto;padding:0 20px 55px}
+.hero{background:linear-gradient(115deg,#1269d3,#319fe9 65%,#79d5f7);color:white;border-radius:26px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 14px 35px #1677e826}
+.hero small{font-weight:850;letter-spacing:.13em}.hero h1{font-size:clamp(31px,5vw,48px);line-height:1.04;letter-spacing:-1.8px;margin:9px 0}.hero p{max-width:570px;color:#eaf7ff;margin:0}.hero-icon{font-size:76px}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:18px;margin-top:19px}
+.card{background:white;border:1px solid var(--line);border-radius:21px;padding:20px;box-shadow:0 7px 24px #234d7509}
+h2{font-size:20px;margin:0 0 14px;letter-spacing:-.4px}h3{font-size:17px;margin:0 0 5px}
+.muted{color:var(--muted);font-size:13px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
+.challenge{border:1px solid #dceeff;background:linear-gradient(135deg,#f5faff,#edf7ff);border-radius:17px;padding:17px;margin:12px 0}
+button{border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:white;font-weight:800;font-size:14px;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-1px);filter:brightness(.97)}button.secondary{background:var(--blue2);color:var(--blue)}button.soft{background:#f1f5fa;color:#41546b}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;outline-color:var(--sky)}
+textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font-weight:800;margin:12px 0 6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f5faff;border-radius:14px;padding:12px}.stat b{display:block;font-size:22px;color:var(--blue)}.stat span{font-size:11px;color:var(--muted)}
+.progress{height:9px;background:#e9f2fc;border-radius:20px;overflow:hidden;margin-top:7px}.progress div{height:100%;background:linear-gradient(90deg,var(--blue),var(--sky));border-radius:20px}
+.badges{display:flex;gap:7px;flex-wrap:wrap}.badge{background:#eef7ff;border:1px solid #d8ecff;color:#24659c;border-radius:30px;padding:6px 9px;font-size:12px;font-weight:800}
+.post{border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:12px}.post img{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-top:10px}
+.vote{display:flex;gap:8px;margin-top:12px}.vote button{flex:1}
+.notice{background:#f4f9ff;border-radius:12px;padding:11px;color:#60758d;font-size:12px;margin-top:12px}
+.empty{text-align:center;padding:25px 10px;color:var(--muted)}
+.page{display:none}.page.active{display:block}.section{margin-top:18px}
+.rankrow{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid var(--line)}.rankrow:last-child{border:0}
+.profiletop{display:flex;gap:14px;align-items:center}.avatar{height:58px;width:58px;border-radius:18px;background:linear-gradient(135deg,#c7eaff,#e8f7ff);display:grid;place-items:center;font-size:27px}
+footer{text-align:center;color:#8a9bb0;font-size:12px;margin-top:25px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding:23px}.hero-icon{font-size:52px}.nav{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between}nav button{flex:1;padding:9px 5px}.userchip{margin-left:auto}}
+</style></head>
+<body>
+<header><div class="nav"><div class="brand">DAI<span>LY</span></div><nav>
+<button class="active" data-page="home">Accueil</button><button data-page="challenges">Défis</button><button data-page="leaderboard">Classement</button><button data-page="profile">Profil</button>
+</nav><div class="userchip" id="topXP">0 XP · Niveau 1</div></div></header>
+<main>
+<section class="hero"><div><small>TON RENDEZ-VOUS QUOTIDIEN</small><h1>Un défi. Une preuve.<br>Une bonne vibe.</h1><p>Essaie quelque chose de nouveau, partage ta réalisation et encourage la communauté.</p></div><div class="hero-icon">🌤️</div></section>
+
+<section id="home" class="page active">
+<div class="layout">
+<div class="card"><div class="row between"><h2>⚡ Le défi du jour</h2><span class="chip">Nouveau chaque jour</span></div>
+<div class="challenge"><div class="eyebrow">Défi DAILY</div><h3 id="dailyTitle">Imagine un nouveau personnage</h3><p class="muted" id="dailyDesc">Dessine ou décris un personnage inventé avec un prénom et un super-pouvoir amusant.</p></div>
+<div class="row"><button class="secondary" id="another">Changer de défi</button><button id="takeDaily">Je relève le défi</button></div>
+<div class="section"><h2>🌊 Le fil des publications</h2><div id="feed"><div class="empty">Le fil est encore calme. À toi de lancer la première publication !</div></div></div>
+</div>
+<aside class="card"><h2>🏅 Ta progression</h2><div class="stats"><div class="stat"><b id="xp">0</b><span>XP</span></div><div class="stat"><b id="level">1</b><span>NIVEAU</span></div><div class="stat"><b id="count">0</b><span>POSTS</span></div></div>
+<div style="margin-top:16px" class="row between"><b style="font-size:13px">Prochain niveau</b><span class="muted" id="progressLabel">0 / 100 XP</span></div><div class="progress"><div id="progressBar" style="width:0%"></div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>🎖️ Tes badges</h3><div class="badges" id="badges"><span class="badge">🌱 Premier pas</span></div>
+<div class="notice">Astuce : les points récompensent la participation, pas la popularité. Sois fair-play dans tes votes !</div></aside>
+</div></section>
+
+<section id="challenges" class="page section">
+<div class="card"><h2>🎯 Tous les défis</h2><p class="muted">Choisis un défi du jour ou invente le tien. Garde-les toujours simples, positifs et sans danger.</p>
+<div id="challengeList"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>✨ Créer un défi libre</h2>
+<form id="challengeForm"><label for="ctitle">Titre du défi</label><input id="ctitle" maxlength="60" placeholder="Ex. Invente une poignée de main originale" required><label for="cdesc">Comment le réaliser ?</label><textarea id="cdesc" maxlength="200" placeholder="Explique les règles en quelques mots"></textarea><button type="submit">Ajouter mon défi</button></form></div>
+</section>
+
+<section id="leaderboard" class="page section"><div class="card"><h2>🏆 Classement</h2><p class="muted">Classement de démonstration sur cet appareil. La version en ligne pourra réunir tous les joueurs.</p><div class="rankrow"><b>🥇 Toi</b><strong id="rankScore">0 XP</strong></div><div class="rankrow"><span>🥈 Joueur démo</span><span class="muted">—</span></div><div class="rankrow"><span>🥉 Joueur démo</span><span class="muted">—</span></div></div></section>
+
+<section id="profile" class="page section"><div class="card"><div class="profiletop"><div class="avatar">😎</div><div><h2 style="margin:0">Mon profil DAILY</h2><div class="muted">Ton espace sur cet appareil</div></div></div><div class="stats" style="margin-top:20px"><div class="stat"><b id="profileXP">0</b><span>XP gagnés</span></div><div class="stat"><b id="profileLevel">1</b><span>Niveau</span></div><div class="stat"><b id="profilePosts">0</b><span>Publications</span></div></div><h3 style="margin-top:22px">Mes badges</h3><div class="badges" id="profileBadges"></div><p class="notice">Prototype sans compte : tes données restent dans le stockage local de ton navigateur. Elles ne sont pas synchronisées entre appareils.</p><button class="soft" id="reset">Réinitialiser ma démo</button></div></section>
+
+<section id="publish" class="section card"><h2>📸 Publier une preuve</h2><p class="muted">Tu peux publier une photo ou simplement raconter ton défi.</p>
+<form id="postForm"><label for="postChallenge">Défi réalisé</label><select id="postChallenge" required><option value="">Choisir un défi…</option></select><label for="photo">Photo (facultative)</label><input id="photo" type="file" accept="image/*"><img id="preview" style="display:none;max-width:100%;max-height:220px;border-radius:13px;margin-top:9px" alt="Aperçu de la photo"><label for="caption">Ton message</label><textarea id="caption" maxlength="180" placeholder="Comment s'est passé ton défi ?"></textarea><label class="row"><input type="checkbox" id="private" style="width:auto"> Publication privée sur cet appareil</label><button style="margin-top:12px" type="submit">Publier ma preuve</button></form>
+<p class="notice">Sécurité : ne publie pas de visage, de nom complet, d'adresse, d'école, de géolocalisation ou d'information personnelle. Les photos restent sur cet appareil dans cette démo.</p></section>
+<footer>DAILY • Prototype de démonstration • Gratuit à tester</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const daily=[["Imagine un nouveau personnage","Dessine ou décris un personnage inventé avec un prénom et un super-pouvoir amusant."],["Crée une mini œuvre","Réalise un petit dessin avec trois formes seulement."],["Trouve cinq choses bleues","Repère cinq objets bleus autour de toi, sans révéler ton adresse."],["Invente un slogan","Imagine un slogan drôle pour un objet du quotidien."],["Fais une création en papier","Plie ou découpe du papier pour créer une forme originale."],["Compose une mini playlist","Choisis trois chansons qui représentent une humeur."],["Écris un haïku","Écris un mini poème de trois lignes sur la météo."]];
+let s={xp:0,posts:[],challenges:[],votes:{}};try{s={...s,...JSON.parse(localStorage.getItem("dailyBlue")||"{}")}}catch(e){}
+function safe(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function lvl(){return Math.floor(s.xp/100)+1}
+function save(){localStorage.setItem("dailyBlue",JSON.stringify(s));render()}
+function badges(){let b=["🌱 Premier pas"];if(s.posts.length)b.push("📸 Première preuve");if(s.posts.length>=3)b.push("🔥 Régulier");if(s.xp>=100)b.push("⭐ Niveau 2");if(s.posts.length>=5)b.push("🏅 Collectionneur");return b}
+function render(){
+$("topXP").textContent=s.xp+" XP · Niveau "+lvl();$("xp").textContent=s.xp;$("level").textContent=lvl();$("count").textContent=s.posts.length;$("rankScore").textContent=s.xp+" XP";
+$("progressLabel").textContent=(s.xp%100)+" / 100 XP";$("progressBar").style.width=(s.xp%100)+"%";
+$("badges").innerHTML=badges().map(x=>`<span class="badge">${x}</span>`).join("");$("profileBadges").innerHTML=$("badges").innerHTML;
+$("profileXP").textContent=s.xp;$("profileLevel").textContent=lvl();$("profilePosts").textContent=s.posts.length;
+let opts=[...new Set([...daily.map(x=>x[0]),...s.challenges])];$("postChallenge").innerHTML='<option value="">Choisir un défi…</option>'+opts.map(x=>`<option>${safe(x)}</option>`).join("");
+$("challengeList").innerHTML=opts.map(x=>`<div class="challenge"><b>${safe(x)}</b><div class="row" style="margin-top:9px"><button class="secondary" onclick="chooseChallenge('${safe(x).replace(/'/g,"&#39;")}')">Je le relève</button></div></div>`).join("");
+$("feed").innerHTML=s.posts.length?s.posts.slice().reverse().map((p,ri)=>{let i=s.posts.length-1-ri;return `<article class="post"><div class="row between"><b>🌤️ Joueur DAILY</b><span class="chip">${p.private?"Privé · local":"Publication démo"}</span></div><h3 style="margin-top:9px">${safe(p.challenge)}</h3><p>${safe(p.caption||"Défi relevé !")}</p>${p.image?`<img src="${p.image}" alt="Photo du défi">`:""}<div class="muted">Publication enregistrée sur cet appareil</div>${p.private?"":`<div class="vote"><button class="secondary" onclick="vote(${i},'yes')">✓ Validé (${p.yes||0})</button><button class="soft" onclick="vote(${i},'no')">↻ À refaire (${p.no||0})</button></div>`}</article>`}).join(""):'<div class="empty">Le fil est encore calme. À toi de lancer la première publication !</div>';
+}
+window.chooseChallenge=t=>{$("postChallenge").value=t;$("publish").scrollIntoView({behavior:"smooth"})};
+window.vote=(i,v)=>{if(!s.posts[i]||s.posts[i].private)return;s.posts[i][v]=(s.posts[i][v]||0)+1;save()};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(b.dataset.page).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})});
+function setDaily(){let d=daily[Math.floor(Math.random()*daily.length)];$("dailyTitle").textContent=d[0];$("dailyDesc").textContent=d[1]}
+$("another").onclick=setDaily;
+$("takeDaily").onclick=()=>{let t=$("dailyTitle").textContent;$("postChallenge").value=t;$("publish").scrollIntoView({behavior:"smooth"})};
+$("challengeForm").onsubmit=e=>{e.preventDefault();let t=$("ctitle").value.trim();if(t&&!s.challenges.includes(t)){s.challenges.push(t);s.xp+=5;$("ctitle").value="";$("cdesc").value="";save()}};
+let img="";$("photo").onchange=e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/"))return alert("Choisis une image.");if(f.size>1200000){alert("Choisis une image de moins de 1,2 Mo pour cette démo.");e.target.value="";return}let r=new FileReader();r.onload=()=>{img=r.result;$("preview").src=img;$("preview").style.display="block"};r.readAsDataURL(f)};
+$("postForm").onsubmit=e=>{e.preventDefault();let t=$("postChallenge").value;if(!t)return;s.posts.push({challenge:t,caption:$("caption").value.trim(),private:$("private").checked,image:img,yes:0,no:0});s.xp+=20;img="";$("postForm").reset();$("preview").style.display="none";save();document.querySelector('[data-page="home"]').click()};
+$("reset").onclick=()=>{if(confirm("Effacer les données de cette démo sur cet appareil ?")){s={xp:0,posts:[],challenges:[],votes:{}};save()}};
+setDaily();render();
+</script></body></html>
